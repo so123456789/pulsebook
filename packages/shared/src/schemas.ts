@@ -24,6 +24,19 @@ export const nonNegativeIntSchema = z.number().int().nonnegative();
 export const positiveIntSchema = z.number().int().positive();
 export const priceCentsSchema = z.number().int().min(MIN_PRICE_CENTS).max(MAX_PRICE_CENTS);
 export const isoDatetimeSchema = z.string().datetime({ offset: true });
+export const safeHttpUrlSchema = z
+  .string()
+  .trim()
+  .url()
+  .max(1000)
+  .refine((val) => {
+    try {
+      const parsed = new URL(val);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }, 'URL must use http:// or https:// protocol');
 
 // ---------------------------------------------------------------------------
 // Auth & User Schemas
@@ -250,18 +263,18 @@ export const disputeStatusSchema = z.enum(DISPUTE_STATUSES);
 export const proposeResolutionRequestSchema = z.object({
   outcome: marketOutcomeSchema,
   resolutionNotes: z.string().trim().min(3).max(2000),
-  resolutionEvidenceUrl: z.string().trim().url().max(1000).nullable().optional(),
+  resolutionEvidenceUrl: safeHttpUrlSchema.nullable().optional(),
 });
 
 export const createDisputeRequestSchema = z.object({
   reason: z.string().trim().min(5).max(2000),
-  evidenceUrl: z.string().trim().url().max(1000).nullable().optional(),
+  evidenceUrl: safeHttpUrlSchema.nullable().optional(),
 });
 
 export const resolveMarketRequestSchema = z.object({
   outcome: marketOutcomeSchema,
   resolutionNotes: z.string().trim().min(3).max(2000).optional(),
-  resolutionEvidenceUrl: z.string().trim().url().max(1000).nullable().optional(),
+  resolutionEvidenceUrl: safeHttpUrlSchema.nullable().optional(),
 });
 
 export const disputeDtoSchema = z.object({

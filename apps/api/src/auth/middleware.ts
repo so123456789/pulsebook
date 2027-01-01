@@ -1,3 +1,4 @@
+import '@fastify/cookie';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { AuthUser, UserRole } from '@pulsebook/shared';
 import type { DbPool } from '../db/pool.js';

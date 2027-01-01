@@ -1,0 +1,28 @@
+{
+  "name": "pulsebook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PulseBook — Real-time prediction market and order-matching exchange using virtual credits with an atomic double-entry PostgreSQL ledger.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @pulsebook/shared",
+    "typecheck": "npm run build -w @pulsebook/shared && npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build -w @pulsebook/shared && npm run build --workspaces --if-present",
+    "test:api": "npm run build -w @pulsebook/shared && npm run test -w @pulsebook/api",
+    "test:e2e": "npm run test:e2e --workspaces --if-present",
+    "test": "npm run typecheck && npm run test:api && npm run build",
+    "db:migrate": "npm run db:migrate -w @pulsebook/api",
+    "db:seed": "npm run db:seed -w @pulsebook/api"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}
